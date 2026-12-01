@@ -6272,6 +6272,41 @@ body.cart-open {
   }
 }
 
+/* Tablet location hero: keep the story first, then give the restaurant image
+   the full available row instead of compressing both into narrow columns. */
+@media (min-width: 621px) and (max-width: 900px) {
+  .location-page .contact-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(30px, 5vw, 48px);
+    min-height: 0;
+    padding: 58px 6% 64px;
+  }
+
+  .location-page .contact-hero-copy {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .location-page .contact-hero-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    transform: none;
+  }
+
+  .location-page .contact-hero-card img {
+    width: 100%;
+    height: clamp(260px, 40vw, 380px);
+    object-fit: cover;
+  }
+
+  .location-page .contact-hero-card > div {
+    padding: 18px 22px 16px;
+  }
+}
+
 .catering-page .hero-background {
   overflow: hidden;
 }
