@@ -13,7 +13,7 @@ require __DIR__ . '/layouts/inner-page-head.php';
     <p>Every table has a story, filled with authentic Indian flavors, good conversations, and lasting memories.</p>
     <a class="btn gold" href="<?= h(sample2_url('jacksonville.php')) ?>">Visit our table <?= icon('arrow') ?></a>
   </div>
-  <figure class="about-hero-image"><img src="/assets/images/dine.webp" alt="A warm 5th Element dining table prepared for guests" fetchpriority="high">
+  <figure class="about-hero-image"><img src="/assets/images/baymeadows-dine.webp" alt="A warm 5th Element dining table prepared for guests" fetchpriority="high">
     <!-- <figcaption>HOSPITALITY, WITH A ROYAL HEART</figcaption> -->
     <!-- <span class="about-hero-script">Every table<br>has a story.</span>
     <span class="about-hero-mark" aria-hidden="true">5<sup>th</sup></span> -->
@@ -39,12 +39,12 @@ require __DIR__ . '/layouts/inner-page-head.php';
     <h2>Our Journey so far..</h2>
   </div>
   <div class="journey-layout">
-    <figure class="journey-overview"><img src="/assets/images/dine.webp" alt="A warmly lit 5th Element dining room" loading="lazy"></figure>
+    <figure class="journey-overview"><img src="/assets/images/baymeadows-dine.webp" alt="A warmly lit 5th Element dining room" loading="lazy"></figure>
     <ol class="journey-timeline">
       <li class="journey-step"><span class="journey-year">2008</span><div class="journey-marker"><?= icon('spark') ?></div><div class="journey-copy"><h3>The Grand Beginning</h3><p>We opened the first 5th Element in Jacksonville’s Baymeadows, aiming to bring authentic Indian flavors to a wider audience</p></div><img src="/assets/images/jacksonville-bay-meadows.webp" alt="An assortment of Indian spices" loading="lazy"></li>
-      <li class="journey-step"><span class="journey-year">2016</span><div class="journey-marker"><?= icon('pin') ?></div><div class="journey-copy"><h3>Palm Coast, FL</h3><p>By 2016, a new location was established in Palm Coast, Florida, expanding the brand’s presence in the state.</p></div><img src="/assets/images/palm-coast-fl.webp" alt="A warmly lit restaurant dining room" loading="lazy"></li>
-      <li class="journey-step"><span class="journey-year">2022</span><div class="journey-marker"><?= icon('leaf') ?></div><div class="journey-copy"><h3>Expansion to a few more places</h3><p>The Daytona Beach branches were operational by 2022, serving the South Florida region with their diverse menu.</p></div><img src="/assets/images/daytona-menu.webp" alt="Palm Coast, Florida" loading="lazy"></li>
-      <li class="journey-step"><span class="journey-year">2024</span><div class="journey-marker"><?= icon('arrow') ?></div><div class="journey-copy"><h3>The Journey Continues</h3><p>With the growing demand for fresh Indian Cuisine in South Florida, we opened in Jacksonville (Town Center).</p></div><img src="/assets/images/town-center.webp" alt="Town Center, Jacksonville" loading="lazy"></li>
+      <li class="journey-step"><span class="journey-year">2016</span><div class="journey-marker"><?= icon('spark') ?></div><div class="journey-copy"><h3>Palm Coast, FL</h3><p>By 2016, a new location was established in Palm Coast, Florida, expanding the brand’s presence in the state.</p></div><img src="/assets/images/palm-coast-fl.webp" alt="A warmly lit restaurant dining room" loading="lazy"></li>
+      <li class="journey-step"><span class="journey-year">2022</span><div class="journey-marker"><?= icon('spark') ?></div><div class="journey-copy"><h3>Expansion to a few more places</h3><p>The Daytona Beach branches were operational by 2022, serving the South Florida region with their diverse menu.</p></div><img src="/assets/images/daytona-menu.webp" alt="Palm Coast, Florida" loading="lazy"></li>
+      <li class="journey-step"><span class="journey-year">2024</span><div class="journey-marker"><?= icon('spark') ?></div><div class="journey-copy"><h3>The Journey Continues</h3><p>With the growing demand for fresh Indian Cuisine in South Florida, we opened in Jacksonville (Town Center).</p></div><img src="/assets/images/town-center.webp" alt="Town Center, Jacksonville" loading="lazy"></li>
     </ol>
   </div>
 </section>
@@ -65,6 +65,6 @@ require __DIR__ . '/layouts/inner-page-head.php';
 <section class="about-invitation"><span class="about-invitation-elephant about-invitation-elephant--left" aria-hidden="true"></span><span class="about-invitation-elephant about-invitation-elephant--right" aria-hidden="true"></span><span class="rosette" aria-hidden="true"></span>
   <p class="eyebrow">THE FIFTH ELEMENT</p>
   <h2>Our Restaurant</h2>
-  <p>That is the part we are here for.</p><a class="btn outline" href="<?= h(sample2_url('contact.php')) ?>">Start a conversation <?= icon('arrow') ?></a>
+  <p>That is the part we are here for.</p><a class="btn outline" href="#general-contact-popup" data-contact-popup-open="general-contact-popup">Start a conversation <?= icon('arrow') ?></a>
 </section>
 <?php require __DIR__ . '/layouts/inner-page-foot.php'; ?>

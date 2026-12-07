@@ -18,9 +18,9 @@ require __DIR__ . '/layouts/inner-page-head.php';
     <h1>Contact Us</h1>
     <p>Questions about your next meal, a special gathering, or our Jacksonville restaurant? Our team is ready to help.</p>
   </div>
-  <aside class="contact-hero-card"><img src="/assets/images/dine.webp" alt="A warm 5th Element dining room" fetchpriority="high">
+  <aside class="contact-hero-card"><img src="/assets/images/baymeadows-dine.webp" alt="A warm 5th Element dining room" fetchpriority="high">
     <div><strong>Good food.<br>Warm company.</strong><a href="tel:9044488265">Call the restaurant <b aria-hidden="true">↗</b></a></div>
-  </aside><span class="contact-hero-seal" aria-hidden="true">A WARM<br><em>welcome</em><br>AWAITS</span>
+  </aside><span class="contact-hero-seal" aria-hidden="true">A WARM<br><em>welcome</em>AWAITS</span>
 </section>
 
 <section class="contact-main page-section">
@@ -60,7 +60,7 @@ require __DIR__ . '/layouts/inner-page-head.php';
   </form>
 </section>
 
-<section class="contact-hours page-section"><img class="contact-hours-chefs" src="/assets/images/contact-hours-chefs.png" alt="" aria-hidden="true" loading="lazy">
+<!-- <section class="contact-hours page-section"><img class="contact-hours-chefs" src="/assets/images/contact-hours-chefs.png" alt="" aria-hidden="true" loading="lazy">
   <div>
     <p class="eyebrow">BAYMEADOWS · JACKSONVILLE</p>
     <h2>Restaurant Hours</h2>
@@ -79,5 +79,5 @@ require __DIR__ . '/layouts/inner-page-head.php';
       <dd>11 AM – 9:20 PM</dd>
     </div>
   </dl><a class="btn outline" href="<?= h(sample2_url('jacksonville.php#visit')) ?>">Plan your visit <?= icon('arrow') ?></a>
-</section>
+</section> -->
 <?php require __DIR__ . '/layouts/inner-page-foot.php'; ?>

@@ -1,0 +1,44 @@
+/* Shared button-only treatment. All other components keep their existing styles. */
+.button,
+.btn {
+  background-color: #c6a15b !important;
+  background-image: linear-gradient(115deg, #a9792d, #ecd39a 52%, #c6a15b) !important;
+  border: 1px solid #c6a15b !important;
+  border-radius: 30px !important;
+  box-shadow: 0 4px 14px rgba(50, 16, 26, 0.18) !important;
+  color: #32101a !important;
+  gap: 12px;
+  padding-block: 8px !important;
+  text-shadow: none !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.panel-cta.button {
+  display: inline-flex;
+  font-size: 14px !important;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.button:hover,
+.btn:hover,
+.btn.gold:hover,
+.btn.outline:hover {
+  background-color: #ecd39a !important;
+  background-image: linear-gradient(115deg, #c6a15b, #f5dfaa 52%, #ecd39a) !important;
+  box-shadow: 0 8px 20px rgba(50, 16, 26, 0.22) !important;
+  filter: none;
+  transform: translateY(-2px);
+}
+
+.button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid #164b3e;
+  outline-offset: 3px;
+  box-shadow: 0 6px 18px rgba(50, 16, 26, 0.2) !important;
+}
+
+.button:active,
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}

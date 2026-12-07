@@ -15,8 +15,8 @@
             <span class="map-mark" aria-hidden="true"><svg class="icon"><use href="#icon-pin"/></svg></span>
         </div>
         <div class="restaurant-list">
-        <?php foreach ([['JACKSONVILLE','Baymeadows','jacksonville/','jacksonville-bay-meadows.webp'],['JACKSONVILLE','Towncenter','jacksonville-town-center/','town-center.webp'],['FLORIDA','Daytona','daytona/','daytona-menu.webp'],['FLORIDA','Palm Coast','palm-coast/','palm-coast-fl.webp']] as [$region,$name,$url,$image]): ?>
-            <a href="https://my5thelement.com/<?= $url ?>" data-restaurant-image="/assets/images/<?= $image ?>" data-restaurant-name="<?= $name ?> · <?= $region ?>">
+        <?php foreach ([['JACKSONVILLE','Baymeadows','jacksonville.php','jacksonville-bay-meadows.webp'],['JACKSONVILLE','Towncenter','contact.php#locations','town-center.webp'],['FLORIDA','Daytona','contact.php#locations','daytona-menu.webp'],['FLORIDA','Palm Coast','contact.php#locations','palm-coast-fl.webp']] as [$region,$name,$url,$image]): ?>
+            <a href="<?= h(sample2_url($url)) ?>" data-restaurant-image="/assets/images/<?= $image ?>" data-restaurant-name="<?= $name ?> · <?= $region ?>">
                 <span><?= $region ?></span>
                 <h3><?= $name ?></h3>
                 <span class="restaurant-action">Visit & order <b>↗</b></span>

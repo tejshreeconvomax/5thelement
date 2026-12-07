@@ -1,9 +1,9 @@
 <?php
 $cards = [
-    ['Dine in', 'We bring Indian heritage to your table with fresh-cooked curries, tandoor specialties, and fragrant biryani', 'dine.webp', '#locations', 'Book Now'],
+    ['Dine in', 'We bring Indian heritage to your table with fresh-cooked curries, tandoor specialties, and fragrant biryani', 'baymeadows-dine.webp', '#locations', 'Book Now'],
     ['Takeout', 'Your favorites, packed fresh and ready for pickup.', 'order.webp', '#locations', 'Select Location'],
     ['Order online', 'Your next craving is a few clicks away.', 'dish-biryani.webp', '#locations', 'Choose your restaurant'],
-    ['Catering', 'Weddings, parties, and office lunches, catered fresh. ', 'catering.webp', '#celebrations', 'Explore Catering'],
+    ['Catering', 'Weddings, parties, and office lunches, catered fresh. ', 'catering.webp', '/catering.php', 'Explore Catering'],
 ];
 ?>
 <section class="section dining" id="dining">
@@ -19,7 +19,7 @@ $cards = [
                             <use href="#icon-<?= ["Dine in" => "dine", "Takeout" => "bag", "Order online" => "order", "Catering" => "feast"][$title] ?>" />
                         </svg></span>
                     <h3><?= $title ?></h3>
-                    <p><?= $copy ?></p><span class="panel-cta"><?= $cta ?> ↗</span>
+                    <p><?= $copy ?></p><span class="panel-cta button"><?= $cta ?> ↗</span>
                 </div>
             </a>
         <?php endforeach; ?>

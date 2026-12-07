@@ -10,6 +10,17 @@ let galleryTrigger;
 document.querySelectorAll('[data-gallery]').forEach(button=>button.addEventListener('click',()=>{galleryTrigger=button;const image=galleryDialog.querySelector('img');image.src=button.dataset.gallery;image.alt=button.dataset.caption;galleryDialog.querySelector('p').textContent=button.dataset.caption;galleryDialog.showModal();}));
 galleryDialog.querySelector('button').addEventListener('click',()=>galleryDialog.close());
 galleryDialog.addEventListener('close',()=>galleryTrigger?.focus());
+const contactPopupTriggers=new Map();
+document.querySelectorAll('[data-contact-popup-open]').forEach(trigger=>{
+ const popup=document.getElementById(trigger.dataset.contactPopupOpen);
+ if(!popup)return;
+ trigger.addEventListener('click',event=>{event.preventDefault();contactPopupTriggers.set(popup,trigger);if(!popup.open)popup.showModal();});
+});
+document.querySelectorAll('[data-contact-popup]').forEach(popup=>{
+ popup.querySelectorAll('[data-contact-popup-close]').forEach(button=>button.addEventListener('click',()=>popup.close()));
+ popup.addEventListener('click',event=>{if(event.target===popup)popup.close();});
+ popup.addEventListener('close',()=>{const trigger=contactPopupTriggers.get(popup);contactPopupTriggers.delete(popup);if(trigger instanceof HTMLElement)trigger.focus();});
+});
 if(!prefersReduced.matches && 'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.07});document.querySelectorAll('.section-title,.hosting-note>h2,.enquiry-story,.menu-assurance>h2,.journey-heading').forEach(element=>{element.classList.add('subtle-reveal');observer.observe(element);});document.querySelectorAll('.journey-overview,.journey-step,.amenities-media,.amenities-panel').forEach(element=>observer.observe(element));document.body.classList.add('motion-on');}
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value);
 function createLocationCart(){

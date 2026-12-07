@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/assets/styles/typography.css?v=6">
   <link rel="stylesheet" href="/assets/styles/home.css?v=22">
   <link rel="stylesheet" href="/assets/styles/google-reviews.css?v=2">
+  <link rel="stylesheet" href="/assets/styles/button-style.css?v=1">
   <script>document.documentElement.classList.add('has-site-loader');</script>
 </head>
 
@@ -117,10 +118,10 @@
             <use href="#icon-pin" />
           </svg> YOUR NEXT STOP</label>
         <select id="restaurant-select" aria-label="Choose your restaurant">
-          <option value="jacksonville/">Baymeadows, Jacksonville</option>
-          <option value="jacksonville-town-center/">Towncenter, Jacksonville</option>
-          <option value="daytona/">Daytona</option>
-          <option value="palm-coast/">Palm Coast</option>
+          <option value="/jacksonville.php">Baymeadows, Jacksonville</option>
+          <option value="/contact.php#locations">Towncenter, Jacksonville</option>
+          <option value="/contact.php#locations">Daytona</option>
+          <option value="/contact.php#locations">Palm Coast</option>
         </select>
         <button type="submit">Explore restaurant & order <span>↗</span></button>
         <a href="#dining" class="scroll-cue">SCROLL TO DISCOVER ↓</a>
@@ -228,7 +229,7 @@
   <script>
     document.querySelector('#location-form').addEventListener('submit', event => {
       event.preventDefault();
-      window.location.href = 'https://my5thelement.com/' + document.querySelector('#restaurant-select').value;
+      window.location.href = document.querySelector('#restaurant-select').value;
     });
     const toggle = document.querySelector('.nav-toggle');
     const nav = document.querySelector('#inner-nav');

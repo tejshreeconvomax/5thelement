@@ -4855,7 +4855,7 @@ body.cart-open {
 }
 .cart-item-copy h3 {
   margin: 0 0 5px;
-  font-size: 22px;
+  font-size: 25px !important;
 }
 .cart-item-copy p {
   margin: 0 0 5px;
@@ -4976,7 +4976,7 @@ body.cart-open {
 }
 .cart-confirmation h2 {
   margin: 0 30px 5px 0;
-  font-size: 25px;
+  font-size: 25px !important;
 }
 .cart-confirmation-copy > p:not(.eyebrow) {
   margin: 0;
@@ -5002,6 +5002,127 @@ body.cart-open {
 }
 .cart-confirmation-actions .outline {
   color: var(--maroon);
+}
+
+/* Contact dialogs stay quiet until a page action opens them. */
+.contact-popup {
+  width: min(760px, calc(100vw - 32px));
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 1px solid var(--gold);
+  background: var(--ivory);
+  color: var(--ink);
+  box-shadow: 16px 18px 0 #164b3e40, 0 24px 70px #21081045;
+}
+.contact-popup::backdrop {
+  background: #210810cc;
+  backdrop-filter: blur(3px);
+}
+.contact-popup__shell {
+  max-height: none;
+  overflow: visible;
+}
+.contact-popup__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 24px 12px;
+  background: var(--maroon);
+  color: var(--ivory);
+}
+.contact-popup__header .eyebrow {
+  margin: 0 0 8px;
+  color: #ead4a3;
+}
+.contact-popup__header h2 {
+  margin: 0;
+  color: var(--ivory);
+}
+.contact-popup__close {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--ivory);
+  font-size: 25px;
+  line-height: 1;
+}
+.contact-popup__close:hover,
+.contact-popup__close:focus-visible {
+  background: var(--gold);
+  color: var(--deep);
+}
+.contact-popup__intro {
+  margin: 0;
+  padding: 12px 24px 0;
+  color: var(--muted);
+}
+.contact-popup .event-form {
+  margin: 0 !important;
+  padding: 12px 24px 18px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.contact-popup .form-grid {
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.contact-popup .form-grid label {
+  gap: 4px;
+}
+.contact-popup .form-grid input,
+.contact-popup .form-grid select,
+.contact-popup .form-grid textarea {
+  padding: 8px;
+}
+.contact-popup .form-grid textarea {
+  height: 82px;
+  min-height: 82px;
+}
+.contact-popup .form-help {
+  margin-top: 8px;
+}
+.contact-popup .form-status:empty {
+  display: none;
+}
+@media (max-width: 700px) {
+  .contact-popup {
+    width: calc(100vw - 20px);
+    max-height: none;
+  }
+  .contact-popup__shell {
+    max-height: none;
+  }
+  .contact-popup__header {
+    padding: 14px 16px 10px;
+  }
+  .contact-popup__intro {
+    padding: 10px 16px 0;
+  }
+  .contact-popup .event-form {
+    padding: 10px 16px 14px;
+  }
+  .contact-popup .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .contact-popup .form-grid .wide {
+    grid-column: 1 / -1;
+  }
+  .contact-popup .form-grid input,
+  .contact-popup .form-grid select,
+  .contact-popup .form-grid textarea {
+    padding: 7px;
+  }
+  .contact-popup .form-grid textarea {
+    height: 72px;
+    min-height: 72px;
+  }
 }
 
 /* Checkout keeps the existing editorial palette, with no added promotional sections. */
@@ -5381,7 +5502,7 @@ body.cart-open {
     height: 62px;
   }
   .cart-confirmation h2 {
-    font-size: 22px;
+    font-size: 25px !important;
   }
   .cart-confirmation-actions {
     flex-direction: column;
@@ -6939,7 +7060,7 @@ html {
 /* Jacksonville keeps the shared Contact hero layout with a restaurant interior behind it. */
 .location-page .contact-hero {
   background: linear-gradient(90deg, #581d29ef 0, #581d29d9 46%, #32101a70),
-    url("/assets/images/dine.webp") center/cover;
+    url("/assets/images/baymeadows-dine.webp") center/cover;
 }
 
 /* About: keep the hero artwork and Values content clear at compact widths. */

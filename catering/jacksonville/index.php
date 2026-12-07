@@ -1,6 +1,7 @@
 <?php $title = 'Jacksonville Catering Menu';
 $description = 'Explore Jacksonville catering dishes, tray sizes and indicative pricing. Prepare a menu enquiry for your wedding, party or corporate event.';
 $pageClass = 'menu-page';
+$headerTarget = '#catering-contact-popup';
 $projectRoot = dirname(__DIR__, 2);
 require $projectRoot . '/layouts/inner-page-head.php';
 $menuData = json_decode(file_get_contents($projectRoot . '/data/menus/jacksonville-catering-menu.json'), true, 512, JSON_THROW_ON_ERROR); ?>
@@ -9,7 +10,7 @@ $menuData = json_decode(file_get_contents($projectRoot . '/data/menus/jacksonvil
     <p class="eyebrow" style="text-transform: uppercase;">Jacksonville's Highest Rated Catering Service</p>
     <h1>Make your special occasion unforgettable with authentic Indian cuisine</h1>
     <p>Make your event extraordinary with our Indian food catering. Whether it’s a wedding, engagement party, or a milestone celebration, we provide a wide range of delicious Indian dishes that are perfect for any special occasion.</p>
-    <div class="button-row"><a href="#catering-menu" class="btn gold">View Menu</a><a href="#enquiry" class="btn outline">Get Quote</a></div>
+    <div class="button-row"><a href="#catering-menu" class="btn gold">View Menu</a><a href="#catering-contact-popup" data-contact-popup-open="catering-contact-popup" class="btn outline">Get Quote</a></div>
   </div>
   <aside class="contact-hero-card"><img src="/assets/images/catering.webp" alt="A selection of Indian dishes prepared for a catered celebration" fetchpriority="high">
     <div><strong>A feast, composed<br>for your occasion.</strong><a href="tel:9048934265">Call catering <b aria-hidden="true">↗</b></a></div>
@@ -93,7 +94,7 @@ $menuData = json_decode(file_get_contents($projectRoot . '/data/menus/jacksonvil
       <p>Your enquiry list is empty. Add a dish to get started.</p>
     </div>
     <div class="quote-total"><span>Indicative food total</span><strong id="quote-total">$0.00</strong></div>
-    <a href="#enquiry" class="btn gold">Request Quote</a>
+    <a href="#catering-contact-popup" data-contact-popup-open="catering-contact-popup" class="btn gold">Request Quote</a>
     <p id="quote-status" role="status" class="fine-print"></p>
   </div>
 </section>

@@ -16,6 +16,7 @@ $sampleBase = sample2_url();
     <link rel="stylesheet" href="<?= asset_url('styles/typography.css?v=6') ?>">
 <link rel="stylesheet" href="<?= asset_url('styles/inner.css?v=36') ?>">
     <link rel="stylesheet" href="<?= asset_url('styles/google-reviews.css?v=2') ?>">
+    <link rel="stylesheet" href="<?= asset_url('styles/button-style.css?v=1') ?>">
     <script>document.documentElement.classList.add('has-site-loader');</script>
 </head>
 
