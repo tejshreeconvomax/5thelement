@@ -24,7 +24,7 @@
     </div>
     <div class="service-grid">
         <?php foreach ([['dine','Dine in','Visit our restaurant for a relaxed dining experience with authentic Indian flavors, served fresh every day.','#visit','Plan your visit'],['truck','Delivery','Live nearby? Order from our kitchen and get your meal delivered via Uber Eats, Grubhub, Postmates, or DoorDash.','#visit','Explore delivery'],['bag','Takeout','Short on time? Call Us or Book Takeout online we’ll have your order ready for quick pickup.','tel:9044488265','Call for takeout'],['feast','Catering','Planning an event? Our catering team offers flexible Indian catering trays for gatherings of all sizes.','catering.php','Explore catering']] as [$ic,$name,$copy,$url,$label]): ?>
-            <article class="service-scene-card" data-service-card><div class="service-illustration">
+            <article class="service-scene-card<?= in_array($name, ['Delivery', 'Catering'], true) ? ' is-explored' : '' ?>" data-service-card><div class="service-illustration">
                 <?php $scene=["dine"=>"dining","truck"=>"takeout","bag"=>"catering","feast"=>"banquet"][$ic]; echo file_get_contents(__DIR__."/assets/svg/service-".$scene.".svg"); ?>
                 </div>
                 <h3><?= h($name) ?></h3>

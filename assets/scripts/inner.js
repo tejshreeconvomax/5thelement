@@ -7,7 +7,7 @@ navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',clo
 document.addEventListener('keydown',event=>{if(event.key==='Escape' && navToggle.getAttribute('aria-expanded')==='true'){closeNavigation();navToggle.focus();}});
 const galleryDialog=document.querySelector('#gallery-dialog');
 let galleryTrigger;
-document.querySelectorAll('[data-gallery]').forEach(button=>button.addEventListener('click',()=>{galleryTrigger=button;const image=galleryDialog.querySelector('img');image.src=button.dataset.gallery;image.alt=button.dataset.caption;galleryDialog.querySelector('p').textContent=button.dataset.caption;galleryDialog.showModal();}));
+document.querySelectorAll('[data-gallery]').forEach(button=>button.addEventListener('click',()=>{galleryTrigger=button;const image=galleryDialog.querySelector('img');image.src=button.dataset.gallery;image.alt=button.dataset.caption;galleryDialog.showModal();}));
 galleryDialog.querySelector('button').addEventListener('click',()=>galleryDialog.close());
 galleryDialog.addEventListener('close',()=>galleryTrigger?.focus());
 const contactPopupTriggers=new Map();
@@ -159,4 +159,17 @@ document.querySelectorAll('[data-branch-image]').forEach(link=>{
  };
  link.addEventListener('mouseenter',showBranch); link.addEventListener('focus',showBranch);
 });
+const serviceCards=Array.from(document.querySelectorAll('[data-service-card]'));
+if(serviceCards.length){
+ const defaultServiceCards=serviceCards.filter((_,index)=>index===1||index===3);
+ if(!defaultServiceCards.length)defaultServiceCards.push(serviceCards[0]);
+ const restoreDefaultServiceCards=()=>serviceCards.forEach(item=>item.classList.toggle('is-explored',defaultServiceCards.includes(item)));
+ const highlightServiceCard=card=>serviceCards.forEach(item=>item.classList.toggle('is-explored',item===card));
+ restoreDefaultServiceCards();
+ serviceCards.forEach(card=>{
+  card.addEventListener('mouseenter',()=>highlightServiceCard(card));
+  card.addEventListener('focusin',()=>highlightServiceCard(card));
+ });
+ document.querySelector('.service-grid')?.addEventListener('mouseleave',restoreDefaultServiceCards);
+}
 document.querySelectorAll('.scene-toggle').forEach(button=>button.addEventListener('click',()=>{const card=button.closest('[data-service-card]');const active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));card.classList.toggle('is-explored',active);button.firstChild.textContent=active?'Detail illuminated ':'Explore the detail ';}));

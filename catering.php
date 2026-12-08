@@ -4,15 +4,26 @@ $pageClass = 'catering-page';
 require __DIR__ . '/layouts/inner-page-head.php'; ?>
 <section class="catering-hero">
     <div class="hero-background"><img src="/assets/images/event-wedding.webp" alt="An elegant celebration ready for Indian catering" fetchpriority="high"></div>
-    <div class="hero-invitation">
-        <div class="hero-invitation-content">
-            <!-- <p class="eyebrow">5TH ELEMENT CATERING</p> -->
+    <div class="catering-hero-layout">
+        <div class="catering-hero-copy">
+            <!-- <p class="eyebrow">INDIAN CATERING SERVICES</p> -->
             <h1>Catering Services</h1>
-            <p>Indian roots. Exceptional hospitality. A menu made for the moments you’ll remember.</p>
-            <a class="btn gold" href="#enquiry">Plan Event</a>
+            <p>Tell us where, when, and what you have in mind. We’ll help you put together the menu and service your celebration deserves.</p>
+            <p class="catering-hero-description">Plan weddings, corporate events, birthdays, festivals, and private gatherings with authentic Indian and Indo-Chinese cuisine tailored to your celebration.</p>
+            <div class="catering-hero-contact" aria-label="Catering contact details">
+                <a href="tel:5102995378"><?= icon('phone') ?><span><strong>Call catering</strong><b>(510) 299-5378</b></span></a>
+                <a href="mailto:caterings@my5theelement.com"><?= icon('mail') ?><span><strong>Email catering</strong><b>caterings@my5thelement.com</b></span></a>
+            </div>
+            <!-- <a class="btn gold" href="#enquiry">Plan Your Event <?= icon('arrow') ?></a> -->
         </div>
+        <?php $enquiryFormOnly = true; $enquiryClass = 'catering-hero-enquiry'; require __DIR__ . '/sections/catering/enquiry-form.php'; unset($enquiryFormOnly, $enquiryClass); ?>
     </div>
-    <!-- <span class="hero-side-note">WEDDINGS · CORPORATE · FAMILY CELEBRATIONS</span> -->
+    <div class="catering-hero-info-strip" aria-label="Catering highlights">
+        <div class="catering-hero-info-item"><span class="catering-hero-info-icon"><?= icon('pin') ?></span><span><strong>Multiple locations</strong><small>Baymeadows · Towncenter · Palm Coast · Daytona</small></span></div>
+        <div class="catering-hero-info-item"><span class="catering-hero-info-icon"><?= icon('custom-menu') ?></span><span><strong>Custom event menus</strong><small>Tailored for your celebration</small></span></div>
+        <div class="catering-hero-info-item"><span class="catering-hero-info-icon"><?= icon('feast') ?></span><span><strong>Catering for every occasion</strong><small>Weddings, parties &amp; corporate gatherings</small></span></div>
+        <div class="catering-hero-info-item"><span class="catering-hero-info-icon"><?= icon('leaf') ?></span><span><strong>Vegetarian-friendly options</strong><small>Plenty of choice for every guest</small></span></div>
+    </div>
 </section>
 <!-- <section class="intro-ribbon">
     <p>From an intimate table<br>to a magnificent celebration.</p><span class="rosette" aria-hidden="true"></span>
@@ -27,7 +38,7 @@ require __DIR__ . '/layouts/inner-page-head.php'; ?>
         <!-- <p>Weddings, office celebrations, birthdays, and festivals.<br>Let the food be part of the memory.</p> -->
     </div>
     <div class="occasion-gallery">
-        <?php foreach ([['Weddings', 'event-wedding.webp', 'A feast for your wedding festivities.'], ['Corporate occasions', 'event-corporate.webp', 'Welcome clients and celebrate your team.'], ['Birthdays & milestones', 'event-birthday.webp', 'A generous table for your favourite people.'], ['Festive gatherings', 'event-festive.webp', 'Celebrate tradition with a menu full of flavour.']] as [$name, $image, $copy]): ?>
+        <?php foreach ([['Weddings', 'indian-wedding.webp', 'A feast for your wedding festivities.'], ['Corporate occasions', 'corporate-occasions.webp', 'Welcome clients and celebrate your team.'], ['Birthdays & milestones', 'birthday.webp', 'A generous table for your favourite people.'], ['Festive gatherings', 'festival-gatherings.webp', 'Celebrate tradition with a menu full of flavour.']] as [$name, $image, $copy]): ?>
             <a href="#enquiry" class="occasion-card"><img src="/assets/images/<?= h($image) ?>" alt="<?= h($name) ?>" loading="lazy">
                 <div>
                     <h3><?= h($name) ?></h3>
@@ -42,13 +53,13 @@ require __DIR__ . '/layouts/inner-page-head.php'; ?>
         <div class="craft-detail"><img src="/assets/images/spices.webp" alt="Indian spices selected for a flavorful celebration" loading="lazy"><span>THE ART IS IN THE DETAILS</span></div>
     </div>
     <div>
-        <p class="eyebrow lotus-eyebrow">CATERING DETAILS</p>
+        <p class="eyebrow">CATERING DETAILS</p>
         <h2>Our Catering Services</h2>
         <!-- <p>Discover Indian and Indo-Chinese flavours, with menus tailored to your occasion. Share your preferences, dietary needs, venue, and service requirements with our catering team.</p> -->
         <div class="craft-list">
             <?php foreach ([['dishes', '500+ Indian Dishes to Choose From', 'Indulge in over 500 authentic Indian dishes, including traditional and contemporary options, all made with premium ingredients and spices.'], ['diet-options', 'Veg, Non-Veg, & Vegan Options', 'From rich vegetarian gravies to tender non-veg dishes and satisfying vegan meals, we offer flavorful options to suit every guest’s preference.'], ['custom-menu', 'Customized Menus for Every Event', 'We work with you to create a personalized Indian menu that fits your event’s theme, taste, and dietary needs—whether it’s a small gathering or a large celebration.'], ['nationwide', 'Nationwide Catering Service', 'Our catering is available across the U.S., ensuring timely delivery and authentic Indian cuisine wherever your event is held.'], ['placard', 'Menu & Placard Design', 'Add a stylish touch with customized placard designs, perfect for labeling dishes or personalizing your event décor.']] as [$ic, $name, $copy]): ?>
-                <div><?= icon($ic) ?><div>
-                        <h3><?= h($name) ?></h3>
+                <div><span class="craft-icon-frame"><?= icon($ic) ?></span><div>
+                        <p class="craft-item-title"><?= h($name) ?></p>
                         <p><?= h($copy) ?></p>
                     </div>
                 </div><?php endforeach; ?>
@@ -115,5 +126,56 @@ require __DIR__ . '/layouts/inner-page-head.php'; ?>
     </div>
 </section>
 <?php require __DIR__ . '/components/reviews/testimonials.php';
-require __DIR__ . '/sections/catering/enquiry-form.php';
+?>
+<section class="faq-section page-section" aria-labelledby="catering-faq-title">
+    <div class="faq-heading">
+        <p class="eyebrow">CATERING QUESTIONS</p>
+        <h2 id="catering-faq-title">Plan Your Catering Experience</h2>
+        <p>Find answers about occasions, menus, locations, and catering enquiries.</p>
+    </div>
+    <div class="faq-layout">
+        <figure class="faq-visual">
+            <img src="/assets/images/catering/event-dessert-and-fruit-station.webp" alt="Indian catering dishes prepared for a celebration" loading="lazy">
+        </figure>
+        <div class="faq-list">
+            <div class="faq-column">
+        <details>
+            <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('feast') ?></span><span>What types of events does 5th Element cater?</span></span></summary>
+            <p>5th Element caters weddings, birthday celebrations, corporate events, festivals, cultural celebrations, and private gatherings.</p>
+        </details>
+        <details>
+            <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('dishes') ?></span><span>What cuisine is available for catering?</span></span></summary>
+            <p>The catering menu features authentic Indian and Indo-Chinese cuisine.</p>
+        </details>
+        <details>
+            <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('custom-menu') ?></span><span>Can I customize the catering menu for my event?</span></span></summary>
+            <p>Yes. The catering team can discuss customized menu selections based on your event, guest count, and preferences.</p>
+        </details>
+        <details>
+            <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('leaf') ?></span><span>Does the catering menu include vegetarian options?</span></span></summary>
+            <p>The catering service offers vegetarian and non-vegetarian selections. Share vegan or other dietary requirements when requesting a quote so the team can confirm suitable choices.</p>
+        </details>
+            </div>
+            <div class="faq-column">
+        <details>
+            <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('dishes') ?></span><span>How many dishes are available for catering?</span></span></summary>
+            <p>The catering service promotes more than 500 Indian dishes to choose from.</p>
+        </details>
+        <details>
+            <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('pin') ?></span><span>Where is 5th Element catering available?</span></span></summary>
+            <p>Catering is associated with the Baymeadows and Town Center locations in Jacksonville, Palm Coast, and Daytona Beach. Nearby-city availability should be confirmed with the catering team.</p>
+        </details>
+        <details>
+            <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('mail') ?></span><span>How do I request a catering quote?</span></span></summary>
+            <p>Use the catering enquiry form and provide your event date, guest count, occasion, location, and menu requirements.</p>
+        </details>
+        <details>
+            <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('spark') ?></span><span>Are catering prices fixed?</span></span></summary>
+            <p>Menu prices reflect prevailing market prices and may vary. Final pricing is confirmed by the catering team after reviewing your event details.</p>
+        </details>
+            </div>
+        </div>
+    </div>
+</section>
+<?php
 require __DIR__ . '/layouts/inner-page-foot.php'; ?>

@@ -67,4 +67,51 @@ require __DIR__ . '/layouts/inner-page-head.php';
   <h2>Our Restaurant</h2>
   <p>That is the part we are here for.</p><a class="btn outline" href="#general-contact-popup" data-contact-popup-open="general-contact-popup">Start a conversation <?= icon('arrow') ?></a>
 </section>
+
+<section class="faq-section page-section" aria-labelledby="about-faq-title">
+  <div class="faq-heading">
+    <p class="eyebrow">COMMON QUESTIONS</p>
+    <h2 id="about-faq-title">About 5th Element</h2>
+    <p>Learn more about our story, restaurants, amenities, and catering.</p>
+  </div>
+  <div class="faq-layout">
+    <figure class="faq-visual">
+      <img src="/assets/images/baymeadows/jacksonville-bay-meadows.webp" alt="Indian biryani and curries prepared for a shared meal" loading="lazy">
+    </figure>
+    <div class="faq-list">
+      <div class="faq-column">
+      <details>
+      <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('feast') ?></span><span>What is 5th Element known for?</span></span></summary>
+      <p>5th Element combines authentic Indian and Indo-Chinese cuisine with modern presentation, premium ingredients, and traditional cooking techniques.</p>
+      </details>
+      <details>
+      <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('spark') ?></span><span>Who founded 5th Element?</span></span></summary>
+      <p>5th Element was founded by restaurateur Sridhar Sannala.</p>
+      </details>
+      <details>
+      <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('clock') ?></span><span>When did 5th Element open its first restaurant?</span></span></summary>
+      <p>The first 5th Element restaurant opened in Jacksonville’s Baymeadows area in 2008.</p>
+      </details>
+      <details>
+      <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('pin') ?></span><span>Where has 5th Element expanded?</span></span></summary>
+      <p>The brand expanded to Palm Coast in 2016, Daytona Beach by 2022, and Jacksonville Town Center in 2024.</p>
+      </details>
+      </div>
+      <div class="faq-column">
+      <details>
+      <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('leaf') ?></span><span>Does 5th Element offer vegetarian and dietary-friendly choices?</span></span></summary>
+      <p>The restaurants feature inclusive options such as vegetarian, vegan, gluten-free, and Halal-friendly choices. Availability may vary by location.</p>
+      </details>
+      <details>
+      <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('wifi') ?></span><span>What amenities are available at 5th Element restaurants?</span></span></summary>
+      <p>Listed amenities include Wi-Fi, accessibility-friendly facilities, live music, and parking.</p>
+      </details>
+      <details>
+      <summary><span class="faq-summary-content"><span class="faq-icon"><?= icon('feast') ?></span><span>Does 5th Element provide catering?</span></span></summary>
+      <p>Yes. Catering is available for events of different sizes, including celebrations, gatherings, and corporate occasions.</p>
+      </details>
+      </div>
+    </div>
+  </div>
+</section>
 <?php require __DIR__ . '/layouts/inner-page-foot.php'; ?>
