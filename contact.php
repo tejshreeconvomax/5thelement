@@ -60,6 +60,28 @@ require __DIR__ . '/layouts/inner-page-head.php';
   </form>
 </section>
 
+<?php
+$faqId = 'contact-faq-title';
+$faqEyebrow = 'CONTACT QUESTIONS';
+$faqTitle = 'Need Help Planning Your Visit?';
+$faqIntro = 'Find quick answers about locations, directions, restaurant questions, and catering enquiries.';
+$faqImage = '/assets/images/event-festive.webp';
+$faqImageAlt = 'A festive Indian celebration table prepared for guests';
+$faqColumns = [
+  [
+    ['pin', 'Where are 5th Element restaurants located?', 'Our locations include Baymeadows and Town Center in Jacksonville, Palm Coast, and Daytona Beach.'],
+    ['phone', 'Can I call a restaurant directly?', 'Yes. Each location listing includes its direct phone numbers so you can reach the restaurant team.'],
+    ['spark', 'How can I ask a restaurant question?', 'Use the contact form on this page and choose the option that best matches your question.'],
+  ],
+  [
+    ['pin', 'Where can I get directions?', 'Select a location address in the Visit Us section to open directions in Google Maps.'],
+    ['feast', 'How do I ask about catering?', 'Use the catering enquiry form or email caterings@my5theelement.com with your event details.'],
+    ['mail', 'What information should I include in an enquiry?', 'Share your preferred location, event date, guest count, and the kind of help you need so the team can respond clearly.'],
+  ],
+];
+require __DIR__ . '/components/faq-section.php';
+?>
+
 <!-- <section class="contact-hours page-section"><img class="contact-hours-chefs" src="/assets/images/contact-hours-chefs.png" alt="" aria-hidden="true" loading="lazy">
   <div>
     <p class="eyebrow">BAYMEADOWS · JACKSONVILLE</p>

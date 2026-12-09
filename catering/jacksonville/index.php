@@ -132,7 +132,27 @@ $cartLocationName = 'Jacksonville Catering';
 $cartImage = '/assets/images/catering.webp';
 require $projectRoot . '/components/commerce/location-cart.php';
 unset($cartLocationId, $cartLocationName, $cartImage);
-$enquiryClass = 'menu-enquiry-section';
-require $projectRoot . '/sections/catering/enquiry-form.php';
-unset($enquiryClass);
+// $enquiryClass = 'menu-enquiry-section';
+// require $projectRoot . '/sections/catering/enquiry-form.php';
+// unset($enquiryClass);
+$faqId = 'jacksonville-catering-faq-title';
+$faqEyebrow = 'MENU QUESTIONS';
+$faqTitle = 'Jacksonville Catering Menu FAQs';
+$faqIntro = 'Get familiar with tray sizes, indicative pricing, menu choices, and quote requests before planning your event.';
+$faqImage = '/assets/images/catering.webp';
+$faqImageAlt = 'Indian dishes arranged for a Jacksonville catering event';
+$faqColumns = [
+  [
+    ['dishes', 'What does the Jacksonville catering menu include?', 'The menu features Indian dishes across appetizers, entrées, rice, breads, desserts, and other catering selections.'],
+    ['feast', 'How do the tray sizes work?', 'Small trays serve about 8–12 guests, medium trays 15–20, medium-large trays 30–40, and large trays 50–60 guests.'],
+    ['custom-menu', 'Can I build a menu for my event?', 'Yes. Add dishes to your enquiry list and share your event details so the catering team can help shape the menu.'],
+  ],
+  [
+    ['spark', 'Are the prices shown on the menu final?', 'Displayed prices are indicative. Final pricing and availability are confirmed by the catering team after reviewing your event details.'],
+    ['leaf', 'Can I request vegetarian or dietary-friendly dishes?', 'Yes. Include dietary preferences and service needs in your enquiry so the team can confirm suitable selections.'],
+    ['mail', 'How do I request a catering quote?', 'Add your preferred dishes, select Request Quote, and complete the catering enquiry form with your date, guest count, and occasion.'],
+  ],
+];
+require $projectRoot . '/components/faq-section.php';
+unset($faqId, $faqEyebrow, $faqTitle, $faqIntro, $faqImage, $faqImageAlt, $faqColumns);
 require $projectRoot . '/layouts/inner-page-foot.php'; ?>

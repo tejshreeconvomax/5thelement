@@ -141,4 +141,26 @@
     </div>
 </section>
 
+<?php
+$faqId = 'jacksonville-faq-title';
+$faqEyebrow = 'BAYMEADOWS QUESTIONS';
+$faqTitle = 'Plan Your Baymeadows Visit';
+$faqIntro = 'Find practical answers about our Jacksonville restaurant, buffet, takeout, and catering.';
+$faqImage = '/assets/images/baymeadows/TA_6408.webp';
+$faqImageAlt = 'The Baymeadows dining room prepared for an Indian meal';
+$faqColumns = [
+  [
+    ['pin', 'Where is the Baymeadows restaurant?', 'You can find 5th Element at 9551 Baymeadows Road, Units 10 and 11, Jacksonville, Florida 32256.'],
+    ['clock', 'What are the restaurant hours?', 'The restaurant is open Monday through Friday from 11 AM to 9:45 PM, Saturday from 11 AM to 10 PM, and Sunday from 11 AM to 9:20 PM. Call for holiday-hour updates.'],
+    ['feast', 'Do you serve a lunch buffet?', 'Yes. The lunch buffet is served Monday through Friday from 11 AM to 2:30 PM and Saturday through Sunday from 11 AM to 3 PM.'],
+  ],
+  [
+    ['bag', 'Do you offer takeout and delivery?', 'Yes. Call the restaurant for takeout and delivery options, or use the Order Online link to begin your order.'],
+    ['leaf', 'Are vegetarian and vegan choices available?', 'The menu includes vegetarian choices, and the team can help identify suitable options for dietary preferences.'],
+    ['feast', 'Does the Baymeadows location provide catering?', 'Yes. Explore the Jacksonville catering menu for event dishes, tray options, and a quote request.'],
+  ],
+];
+require __DIR__ . '/components/faq-section.php';
+?>
+
 <?php require __DIR__.'/layouts/inner-page-foot.php'; ?>
