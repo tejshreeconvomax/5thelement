@@ -71,11 +71,7 @@
     <span class="app-download-popup__eyebrow" aria-hidden="true">5TH ELEMENT</span>
     <p id="app-download-message">Download App for Exclusive Offers!</p>
   </aside>
-<a class="app-download-trigger" href="https://apps.apple.com/us/app/5thelement-order-food-online/id6743055724" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store" style="right: calc(var(--app-download-edge) + 64px);"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px; height:20px; max-width:20px; flex:0 0 20px;"><path d="M17.05 12.54c.03 3.08 2.7 4.1 2.73 4.11-.02.07-.43 1.48-1.42 2.94-.86 1.26-1.75 2.51-3.15 2.54-1.37.03-1.81-.81-3.38-.81-1.57 0-2.06.79-3.36.84-1.35.05-2.39-1.37-3.26-2.62C3.43 16.98 2.05 12.32 3.91 9.1c.92-1.6 2.56-2.61 4.34-2.64 1.35-.03 2.62.91 3.4.91.78 0 2.32-1.13 3.94-.96.68.03 2.59.27 3.81 2.06-.1.06-2.28 1.33-2.35 4.07ZM14.53 4.7c.72-.87 1.21-2.08 1.08-3.28-1.04.04-2.31.69-3.06 1.56-.67.77-1.25 2-1.09 3.18 1.16.09 2.35-.59 3.07-1.46Z"/></svg></a>
-    <a class="app-download-trigger" href="https://play.google.com/store/apps/details?id=com.mycompany.my5thelementapp" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
-    <img class="app-download-trigger__play-logo" src="/assets/images/google-play-logo.svg" alt="" aria-hidden="true">
-    <span class="sr-only">Get it on Google Play</span>
-  </a>
+<a class="app-download-trigger" href="https://play.google.com/store/apps/details?id=com.mycompany.my5thelementapp" target="_blank" rel="noopener noreferrer" aria-label="Get the 5th Element app"><img src="/assets/images/food-delivery-app-icon.png" width="40" height="40" alt="" aria-hidden="true" style="width:40px; height:40px; max-width:40px; object-fit:contain;"></a>
 </div>
 <script>
   (() => {
@@ -83,6 +79,12 @@
     if (!widget) return;
 
 
+    const appLink = widget.querySelector('a.app-download-trigger');
+    const agent = navigator.userAgent || '';
+    const isApple = /iPhone|iPad|iPod|Macintosh/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (appLink && isApple && !/Android/i.test(agent)) {
+      appLink.href = 'https://apps.apple.com/us/app/5thelement-order-food-online/id6743055724';
+    }
     const popup = widget.querySelector('[data-app-download-popup]');
     const closeButton = widget.querySelector('[data-app-download-close]');
     const sessionKey = '5th-element-app-download-offer-shown';

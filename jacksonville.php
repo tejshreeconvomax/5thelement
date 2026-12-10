@@ -12,7 +12,7 @@
     </div>
     <aside class="contact-hero-card"><img src="/assets/images/jacksonville-bay-meadows.webp" alt="Baymeadows 5th Element restaurant" fetchpriority="high">
         <div><span>BAYMEADOWS · JACKSONVILLE</span><a href="tel:9044488265">Call the restaurant <b aria-hidden="true">↗</b></a></div>
-    </aside><span class="contact-hero-seal" aria-hidden="true">A WARM<br><em>welcome</em><br>AWAITS</span>
+    </aside><span class="contact-hero-seal" aria-hidden="true">A WARM<br><em>welcome</em>AWAITS</span>
 </section>
 
 <section class="page-section local-services">
@@ -23,17 +23,32 @@
         <p>A leisurely lunch, an evening gathering,<br>or your favourites to go.</p>
     </div>
     <div class="service-grid">
-        <?php foreach ([['dine','Dine in','Visit our restaurant for a relaxed dining experience with authentic Indian flavors, served fresh every day.','#visit','Plan your visit'],['truck','Delivery','Live nearby? Order from our kitchen and get your meal delivered via Uber Eats, Grubhub, Postmates, or DoorDash.','#visit','Explore delivery'],['bag','Takeout','Short on time? Call Us or Book Takeout online we’ll have your order ready for quick pickup.','tel:9044488265','Call for takeout'],['feast','Catering','Planning an event? Our catering team offers flexible Indian catering trays for gatherings of all sizes.','catering.php','Explore catering']] as [$ic,$name,$copy,$url,$label]): ?>
+        <?php foreach ([['dine','Dine in','Enjoy authentic Indian flavors in our restaurant. Reserve your table online before you visit.','#visit','Reserve a Table'],['truck','Delivery','Order your favorite Indian dishes online and have them delivered to your door.','#visit','Explore delivery'],['bag','Takeout','Order takeout online or call the restaurant, and pick up your meal when it is ready.','tel:9044488265','Order Takeout'],['feast','Catering','Planning an event? Our catering team offers flexible Indian catering trays for gatherings of all sizes.','catering.php','Explore catering']] as [$ic,$name,$copy,$url,$label]): ?>
             <article class="service-scene-card<?= in_array($name, ['Delivery', 'Catering'], true) ? ' is-explored' : '' ?>" data-service-card><div class="service-illustration">
                 <?php $scene=["dine"=>"dining","truck"=>"takeout","bag"=>"catering","feast"=>"banquet"][$ic]; echo file_get_contents(__DIR__."/assets/svg/service-".$scene.".svg"); ?>
                 </div>
                 <h3><?= h($name) ?></h3>
                 <p><?= h($copy) ?></p>
-                <a class="quiet-link" href="<?= h($url) ?>"><?= h($label) ?> ↗</a>
+                <?php if (in_array($name, ['Dine in', 'Delivery', 'Takeout'], true)): ?>
+                <a class="btn gold" href="https://play.google.com/store/apps/details?id=com.mycompany.my5thelementapp" target="_blank" rel="noopener noreferrer" data-delivery-app-link style="align-self: flex-start; position: relative; z-index: 1; margin-top: auto;"><?= h($label) ?></a>
+                <?php else: ?>
+                <a class="btn gold" href="<?= h($url) ?>" style="align-self: flex-start; position: relative; z-index: 1; margin-top: auto;"><?= h($label) ?></a>
+                <?php endif; ?>
             </article>
         <?php endforeach; ?>
     </div>
 </section>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('[data-delivery-app-link]');
+    if (!links.length) return;
+    const agent = navigator.userAgent || '';
+    const isApple = /iPhone|iPad|iPod|Macintosh/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isApple && !/Android/i.test(agent)) {
+        links.forEach(link => { link.href = 'https://apps.apple.com/us/app/5thelement-order-food-online/id6743055724'; });
+    }
+});
+</script>
 
 <section class="buffet-section" id="buffet">
     <div class="buffet-information">
@@ -155,7 +170,7 @@ $faqColumns = [
     ['feast', 'Do you serve a lunch buffet?', 'Yes. The lunch buffet is served Monday through Friday from 11 AM to 2:30 PM and Saturday through Sunday from 11 AM to 3 PM.'],
   ],
   [
-    ['bag', 'Do you offer takeout and delivery?', 'Yes. Call the restaurant for takeout and delivery options, or use the Order Online link to begin your order.'],
+    ['bag', 'Do you offer takeout and delivery?', 'Yes. Order takeout or delivery online, or call the restaurant for assistance.'],
     ['leaf', 'Are vegetarian and vegan choices available?', 'The menu includes vegetarian choices, and the team can help identify suitable options for dietary preferences.'],
     ['feast', 'Does the Baymeadows location provide catering?', 'Yes. Explore the Jacksonville catering menu for event dishes, tray options, and a quote request.'],
   ],

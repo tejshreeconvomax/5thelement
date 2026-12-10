@@ -10931,3 +10931,26 @@ html {
     font-size: var(--type-body);
   }
 }
+
+/* Keep the highlights in the hero flow, then center them over the edge. */
+.catering-page .catering-hero {
+  z-index: 1;
+  padding-bottom: 0;
+}
+.catering-page .catering-hero-info-strip {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  margin: 36px auto 0;
+  transform: translateY(50%);
+}
+.catering-page .occasion-section { padding-top: 130px; }
+@media (max-width: 900px) {
+  .catering-page .catering-hero { padding-bottom: 0; }
+  .catering-page .occasion-section { padding-top: 160px; }
+}
+@media (max-width: 600px) {
+  .catering-page .catering-hero { padding-bottom: 0; }
+  .catering-page .occasion-section { padding-top: 230px; }
+}

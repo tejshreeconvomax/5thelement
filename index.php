@@ -5,6 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/webp" href="/assets/images/5th-element-site-icon.webp">
   <title>5th Element — Tradition with a little fire</title>
   <meta name="description" content="Discover Indian cuisine and warm hospitality at 5th Element in Florida. Explore our dishes, find your restaurant, or plan a catered celebration.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +16,15 @@
   <link rel="stylesheet" href="/assets/styles/google-reviews.css?v=2">
   <link rel="stylesheet" href="/assets/styles/button-style.css?v=1">
   <script>document.documentElement.classList.add('has-site-loader');</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const link = document.querySelector('[data-order-app-link]');
+      if (!link) return;
+      const agent = navigator.userAgent || '';
+      const isApple = /iPhone|iPad|iPod|Macintosh/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isApple && !/Android/i.test(agent)) link.href = 'https://apps.apple.com/us/app/5thelement-order-food-online/id6743055724';
+    });
+  </script>
 </head>
 
 <body class="home-page">
@@ -181,7 +191,7 @@
               <path d="M7 8h10l1 12H6L7 8ZM9 8V6a3 3 0 0 1 6 0v2M9 12h.01M15 12h.01M9 15h.01M15 15h.01" />
             </svg><span>Pick Up at<br>Restaurant</span></li>
         </ul>
-        <a class="takeout-banner__cta" href="#locations">Order Now</a>
+        <a class="takeout-banner__cta" href="https://play.google.com/store/apps/details?id=com.mycompany.my5thelementapp" target="_blank" rel="noopener noreferrer" data-order-app-link>Order Now</a>
       </div>
       <div class="takeout-banner__visual">
         <div class="takeout-banner__frame">
