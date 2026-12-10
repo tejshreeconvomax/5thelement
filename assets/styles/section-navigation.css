@@ -113,3 +113,9 @@ body.section-nav-footer-visible { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .homepage-section-nav, .homepage-section-nav a, .homepage-section-nav a svg, .homepage-section-nav a::after { transition: none; }
 }
+@media (max-width: 767px) {
+  .homepage-section-nav__track { width: max-content; min-width: 100%; }
+  .homepage-section-nav a { flex: 1 0 54px; min-width: 54px; padding-inline: 10px; }
+  .homepage-section-nav a span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .homepage-section-nav a::after { left: 8px; right: 8px; }
+}

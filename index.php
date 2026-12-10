@@ -12,17 +12,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles/typography.css?v=6">
-  <link rel="stylesheet" href="/assets/styles/home.css?v=22">
+  <link rel="stylesheet" href="/assets/styles/home.css?v=32">
   <link rel="stylesheet" href="/assets/styles/google-reviews.css?v=2">
   <link rel="stylesheet" href="/assets/styles/button-style.css?v=1">
   <script>document.documentElement.classList.add('has-site-loader');</script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const link = document.querySelector('[data-order-app-link]');
-      if (!link) return;
+      const links = document.querySelectorAll('[data-order-app-link]');
+      if (!links.length) return;
       const agent = navigator.userAgent || '';
       const isApple = /iPhone|iPad|iPod|Macintosh/i.test(agent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (isApple && !/Android/i.test(agent)) link.href = 'https://apps.apple.com/us/app/5thelement-order-food-online/id6743055724';
+      if (isApple && !/Android/i.test(agent)) links.forEach(link => { link.href = 'https://apps.apple.com/us/app/5thelement-order-food-online/id6743055724'; });
     });
   </script>
 </head>
@@ -99,30 +99,33 @@
   </nav>
   <main id="main">
     <section class="hero home-feast-hero" id="home">
-      <span class="hero-mandala home-feast-hero__mandala" aria-hidden="true"></span>
-      <div class="hero-topline"><span>Served fresh across Florida.</span></div>
+      <div class="hero-slider-bg hero-slider-bg--restaurant is-active" data-hero-bg="0" aria-hidden="true"></div>
+      <div class="hero-slider-bg hero-slider-bg--catering" data-hero-bg="1" aria-hidden="true"></div>
+      <!-- <div class="hero-topline"><span>Served fresh across Florida.</span></div> -->
       <div class="hero-canvas">
-        <div class="hero-copy">
-          <p class="eyebrow">Welcome to 5th Element</p>
-          <h1>Indian <br class="hero-title-break">Restaurant &amp; <em>Catering</em>
-            <span class="hero-star" aria-hidden="true"></span>
-          </h1>
-          <p class="intro">Authentic Indian flavors, Impeccable Service & Customized Catering Menu <br/>Veg | Non-veg | Vegan </p>
-          <div class="hero-actions">
-            <a class="button gold" href="#locations">Book a Table</a>
-            <a class="text-link" href="#weekly">Explore Menu →</a>
+        <div class="hero-slides" aria-roledescription="carousel" aria-label="Restaurant and catering highlights">
+          <div class="hero-copy hero-slide is-active" data-hero-slide="0" role="group" aria-roledescription="slide" aria-label="1 of 2: Restaurant">
+            <p class="eyebrow">Welcome to 5th Element</p>
+            <h1>Bold Flavors.<br><em>A Warm Welcome.</em></h1>
+            <p class="intro">Enjoy authentic Indian and Indo-Chinese cuisine for dine-in or takeout at our four Florida locations: Baymeadows, Town Center, Palm Coast, and Daytona Beach.</p>
+            <div class="hero-actions">
+              <a class="button gold" href="#locations">Find a Location</a>
+              <a class="text-link" href="https://play.google.com/store/apps/details?id=com.mycompany.my5thelementapp" target="_blank" rel="noopener noreferrer" data-order-app-link>Order Takeout →</a>
+            </div>
           </div>
-        </div>
-        <div class="hero-art">
-          <div class="hero-photo">
-            <img src="/assets/images/hero-chicken-biryani.webp" alt="Fragrant chicken biryani served in a traditional clay pot" fetchpriority="high">
-          </div>
-          <div class="spice-photo">
-            <img src="/assets/images/spices.webp" alt="Colourful Indian spices" fetchpriority="high">
-            <span>IT STARTS WITH THE SPICE.</span>
+          <div class="hero-copy hero-slide" data-hero-slide="1" role="group" aria-roledescription="slide" aria-label="2 of 2: Catering" aria-hidden="true" inert>
+            <p class="eyebrow">Catering for Every Occasion</p>
+            <h2 class="hero-slide-title">Bring Everyone Together<br><em>Over Great Food</em></h2>
+            <p class="intro">From weddings and corporate events to family celebrations, we’ll help you create a memorable menu featuring Indian and Indo-Chinese favorites.</p>
+            <div class="hero-actions">
+              <a class="button gold" href="/catering.php#enquiry">Plan Your Event</a>
+              <a class="text-link" href="/catering.php">Explore Catering →</a>
+            </div>
           </div>
         </div>
       </div>
+      <button type="button" class="hero-slider-arrow hero-slider-arrow--prev" data-hero-prev aria-label="Previous slide">&#8592;</button>
+      <button type="button" class="hero-slider-arrow hero-slider-arrow--next" data-hero-next aria-label="Next slide">&#8594;</button>
       <form class="hero-location" action="/jacksonville.php" id="location-form">
         <label for="restaurant-select"><svg class="icon" aria-hidden="true">
             <use href="#icon-pin" />
@@ -211,7 +214,7 @@
         <h2>Discover the Fifth Element</h2>
         <p>Welcome to 5th Element, where catering meets craftsmanship. We bring you a rich blend of Indian and Indo-Chinese cuisine, inspired by centuries of tradition and served with a modern, flavorful twist. Every dish is thoughtfully prepared using handpicked spices and premium ingredients from around the world—because you deserve nothing less than exceptional.</p>
         <p>With multiple locations across Florida, 5th Element has become a trusted name for Indian food lovers in the Sunshine State. From intimate gatherings to grand celebrations, we turn every event into a luxurious culinary journey. Bold flavours. Elegant presentation. An experience your guests won&apos;t forget.</p>
-        <a class="text-link dark" href="#cuisines">Discover your next favourite <span>→</span></a>
+        <a class="text-link dark" href="/about.php">Discover Our Story <span>→</span></a>
       </div>
     </section>
     <section class="celebrations" id="celebrations">
@@ -270,6 +273,7 @@
   <script src="/assets/scripts/carousel.js?v=4" defer></script>
   <script src="/assets/scripts/google-reviews.js?v=2" defer></script>
   <script src="/assets/scripts/home.js?v=2" defer></script>
+  <script src="/assets/scripts/hero-slider.js?v=2" defer></script>
 </body>
 
 </html>

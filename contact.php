@@ -28,7 +28,7 @@ require __DIR__ . '/layouts/inner-page-head.php';
     <p class="eyebrow">OUR LOCATIONS</p>
     <h2>Visit Us</h2>
     <p>Find your nearest 5th Element restaurant, get directions, or call the team directly.</p>
-    <figure class="contact-postcard"><img src="/assets/images/event-festive.webp" alt="A festive Indian celebration table" loading="lazy">
+    <figure class="contact-postcard"><img src="/assets/images/baymeadows/TA_6484.webp" alt="A festive Indian celebration table" loading="lazy">
       <figcaption>YOUR TABLE AWAITS</figcaption>
     </figure>
     <div class="contact-location-list">
@@ -65,7 +65,7 @@ $faqId = 'contact-faq-title';
 $faqEyebrow = 'CONTACT QUESTIONS';
 $faqTitle = 'Need Help Planning Your Visit?';
 $faqIntro = 'Find quick answers about locations, directions, restaurant questions, and catering enquiries.';
-$faqImage = '/assets/images/event-festive.webp';
+$faqImage = '/assets/images/gulab-jamun.webp';
 $faqImageAlt = 'A festive Indian celebration table prepared for guests';
 $faqColumns = [
   [

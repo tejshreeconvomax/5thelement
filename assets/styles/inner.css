@@ -8620,7 +8620,7 @@ html {
     border-top: 1px solid #d6a34a;
   }
   .about-page .amenity-item h3 {
-    font-size: clamp(20px, 5.8vw, 24px);
+    font-size: clamp(17px, 4.8vw, 19px);
   }
 }
 
@@ -9617,11 +9617,11 @@ html {
   }
 }
 
-/* Product cards stay a compact two-column grid on phones; they are not a horizontal slider. */
+/* Show one product card per row on phones. */
 @media (max-width: 767px) {
   .menu-page .dish-results {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     overflow: visible;
     padding: 0;
@@ -10953,4 +10953,17 @@ html {
 @media (max-width: 600px) {
   .catering-page .catering-hero { padding-bottom: 0; }
   .catering-page .occasion-section { padding-top: 230px; }
+}
+@media (max-width: 767px) {
+  .menu-page .dish-results .menu-dish h3 { font-size: 22px !important; }
+}
+
+@media (max-width: 767px) {
+  .about-page .amenities-list .amenity-item h3 { font-size: 22px !important; }
+}
+
+/* Keep floating controls clear of the mobile section navigation. */
+@media (max-width: 767px) {
+  :is(.menu-page, .location-page) .floating-cart { bottom: calc(env(safe-area-inset-bottom, 0px) + 70px); }
+  :is(.menu-page, .location-page) .app-download-widget { --app-download-bottom: calc(env(safe-area-inset-bottom, 0px) + 145px); }
 }
